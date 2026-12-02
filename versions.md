@@ -38,7 +38,7 @@ maintainers have reviewed.
 | --- | --- | --- |
 | [`corpus/`](corpus/README.md) | `issue-dag/2`, `issue-dag-planning/2` | `sha256:4f008167c292e543961fbdd3604bfc96267323e86ce52fa37c5ccccb22674ab3` |
 | [`corpus-3/`](corpus-3/README.md) | `issue-dag/3` document rules | `sha256:b53ae1ac40a05f9773671def9143dac4dd26ee3a06d9cd8fb1b4588c282e5a0a` |
-| [`corpus-4/`](corpus-4/README.md) | `issue-dag/4` document rules | `sha256:bdeacc56f8bc0c0b302b1fd7e3df595e7daa3da54cf9cd29497ddb6690531695` |
+| [`corpus-4/`](corpus-4/README.md) | `issue-dag/4` document rules | `sha256:2c945b061d0b0c16c1af2de900a515611ca587ba377bb8117ed78d442cdf7161` |
 
 Each digest is computed as [corpus rule CD1](corpus/README.md#digest) states
 and is also held in its corpus root. It is recorded beside the format or

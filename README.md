@@ -27,8 +27,10 @@ issues must be complete before it is correct.
 | --- | --- |
 | [Format `issue-dag/2`](formats/issue-dag-2.md) | Decide whether an issue body is a valid document, and what it decodes to |
 | [Format `issue-dag/3`](formats/issue-dag-3.md) | Read the optional deferral reason and the deployment rules for declaring it |
+| [Format `issue-dag/4`](formats/issue-dag-4.md) | Validate resource keys under the new character rule |
 | [Planning profile `issue-dag-planning/2`](profiles/issue-dag-planning-2.md) | Compute the graph, the ready set, the ranking and the batch from a set of documents and their issues' state |
 | [Planning profile `issue-dag-planning/3`](profiles/issue-dag-planning-3.md) | Plan across both document formats and apply the deferral and ranking rules |
+| [Planning profile `issue-dag-planning/4`](profiles/issue-dag-planning-4.md) | Plan across all three accepted document formats with the version-three graph rules |
 | [Versions and compatibility](versions.md) | Find the accepted and retired versions, and the rules for adding a version or claiming two are compatible |
 | [Edge edit contract](contracts/edge-edit.md) | Change a `.blocked_by` list on GitHub without losing a concurrent edit unawares |
 | [Typepack `issue-dag@2`](typepacks/issue-dag@2/) | See the shape and laws as GraphQL SDL and weslaw, validated with a pinned Wesley ([`WESLEY.json`](typepacks/issue-dag@2/WESLEY.json)) |
@@ -39,7 +41,7 @@ issues must be complete before it is correct.
 
 ## Status
 
-Versions 2 and 3 of the document format and planning profile are accepted. The [version table](versions.md) records the digests for the [version-two conformance corpus](corpus/README.md) and the [version-three document cases](corpus-3/README.md). Follow [release rule R1](versions.md#3-release-rules) before declaring version three in an issue.
+Versions 2, 3, and 4 of the document format and planning profile are accepted. The [version table](versions.md) records the separate conformance corpus digests. Follow [release rule R1](versions.md#3-release-rules) before declaring a new format in an issue.
 
 The decision to keep the specification here, apart from any tool, is
 recorded in `flyingrobots/taskalisk`,

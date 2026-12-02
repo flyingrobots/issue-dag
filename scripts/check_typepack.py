@@ -34,7 +34,7 @@ SDL_STRING_OR_COMMENT_RE = re.compile(r'"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|#[^\n
 
 def typepacks():
     """Typepacks in the version table, in published version order."""
-    return TYPEPACK, TYPEPACK.with_name("issue-dag@3")
+    return TYPEPACK, TYPEPACK.with_name("issue-dag@3"), TYPEPACK.with_name("issue-dag@4")
 
 
 def law_schema_hash(laws_text):

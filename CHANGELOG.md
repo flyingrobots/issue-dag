@@ -6,6 +6,8 @@ This changelog covers the `issue-dag` format, planning profiles, admission polic
 
 ### Added
 
+- **Issue-dag/4 resource keys** (flyingrobots/taskalisk#151). Rule L5 disallows U+0060 in `.holds` keys. The version-four planning profile admits the new documents and inherits the existing graph rules. The new corpus tests the value rule. Existing document declarations retain their validity rules.
+
 - **Issue-dag/3 deferral** (flyingrobots/taskalisk#35). The successor typepack adds an optional reason without changing the version-two body grammar. The version-three planning profile keeps dependency readiness separate from dispatch and drops the declared active and parked ranking bonuses. The new corpus root leaves the published version-two evidence intact.
 
 - **Which part of a reference was not found** (flyingrobots/taskalisk#126).

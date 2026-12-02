@@ -1,13 +1,12 @@
 # Changelog
 
-Changes to the `issue-dag` specification: the format, its planning profiles, the admission policy,
-the observation bundle and the conformance corpus. The corpus digest of each change is recorded in
-`corpus/DIGEST` and in the version table of `versions.md`. Changes before
-flyingrobots/taskalisk#110 are not recorded here; see the history of this repository.
+This changelog covers the `issue-dag` format, planning profiles, admission policy, observation bundle and conformance corpora. Each corpus root holds a `DIGEST` file with the value recorded in the [version table](versions.md). See the repository history for changes before flyingrobots/taskalisk#110.
 
 ## Unreleased
 
 ### Added
+
+- **Issue-dag/3 deferral** (flyingrobots/taskalisk#35). The successor typepack adds an optional reason without changing the version-two body grammar. The version-three planning profile keeps dependency readiness separate from dispatch and drops the declared active and parked ranking bonuses. The new corpus root leaves the published version-two evidence intact.
 
 - **Which part of a reference was not found** (flyingrobots/taskalisk#126).
   - OB17 (new): the unavailable slot of an issue that resolves to no issue may hold `not_found`,

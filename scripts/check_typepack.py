@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the issue-dag@2 typepack with the pinned Wesley.
+"""Check the issue-dag typepacks with the pinned Wesley.
 
 The check requires:
 - Wesley at the pinned version. `wesley --version` prints only the package version, so a build of
@@ -10,7 +10,7 @@ The check requires:
 - `wesley law validate` to bind the laws to the shape: every reference a law makes resolves, and the
   schema hash it reports is the shape's own hash.
 - The shape hash, the law hash and the number of bound laws to equal the ones recorded in
-  typepacks/issue-dag@2/WESLEY.json, so the record cannot drift from what Wesley computes.
+  each typepack’s WESLEY.json, so its record cannot drift from what Wesley computes.
 
 Usage: python3 scripts/check_typepack.py --wesley <path to the wesley binary>
 Exit 0 when every check holds, 1 otherwise. The result is printed, never assumed.
@@ -30,6 +30,11 @@ DIALECT_KINDS = {"INPUT_OBJECT", "SCALAR", "ENUM"}
 LAW_HASH_RE = re.compile(r'^schema:\s*\{[^}]*\bhash:\s*"(?P<hash>[^"]*)"', re.M)
 # SDL source with its strings and comments removed: what is left is names and punctuation.
 SDL_STRING_OR_COMMENT_RE = re.compile(r'"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|#[^\n]*')
+
+
+def typepacks():
+    """Typepacks in the version table, in published version order."""
+    return TYPEPACK, TYPEPACK.with_name("issue-dag@3")
 
 
 def law_schema_hash(laws_text):
@@ -106,13 +111,19 @@ def main():
         p = subprocess.run([ns.wesley, *args], capture_output=True, text=True)
         return p.returncode, p.stdout if p.returncode == 0 else (p.stdout + p.stderr)
 
-    record = json.loads((TYPEPACK / "WESLEY.json").read_text())
-    found = problems(run, record, (TYPEPACK / "shape.graphql").read_text())
-    for line in found:
-        print(f"check_typepack: {line}", file=sys.stderr)
-    if not found:
-        print(f"check_typepack: issue-dag@2 passes with Wesley {PINNED_VERSION} ({PINNED_COMMIT})")
-    return 1 if found else 0
+    failed = False
+    for typepack in typepacks():
+        shape = typepack / "shape.graphql"
+        laws = typepack / "laws.weslaw.yaml"
+        record = json.loads((typepack / "WESLEY.json").read_text())
+        found = problems(run, record, shape.read_text(), shape, laws)
+        if found:
+            failed = True
+            for line in found:
+                print(f"check_typepack: {typepack.name}: {line}", file=sys.stderr)
+        else:
+            print(f"check_typepack: {typepack.name} passes with Wesley {PINNED_VERSION} ({PINNED_COMMIT})")
+    return int(failed)
 
 
 if __name__ == "__main__":

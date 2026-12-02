@@ -131,6 +131,22 @@ class CheckTypepackTest(unittest.TestCase):
         self.assertEqual(check.law_schema_hash((ROOT / "typepacks" / "issue-dag@2" / "laws.weslaw.yaml").read_text()),
                          record["schema_hash"])
 
+    def test_both_accepted_typepacks_are_checked(self):
+        names = [pack.name for pack in check.typepacks()]
+        self.assertEqual(names, ["issue-dag@2", "issue-dag@3"])
+
+    def test_the_successor_adds_one_optional_field_and_names_its_predecessor(self):
+        predecessor = ROOT / "typepacks" / "issue-dag@2"
+        successor = ROOT / "typepacks" / "issue-dag@3"
+        old_shape = check.SDL_STRING_OR_COMMENT_RE.sub("", (predecessor / "shape.graphql").read_text())
+        new_shape = check.SDL_STRING_OR_COMMENT_RE.sub("", (successor / "shape.graphql").read_text())
+        self.assertEqual(new_shape.split(), old_shape.split()[:-1] + ["deferred:", "String", "}"])
+        record = json.loads((successor / "WESLEY.json").read_text())
+        self.assertEqual(record["predecessor"], "issue-dag@2")
+        self.assertEqual((record["version"], record["commit"]), (check.PINNED_VERSION, check.PINNED_COMMIT))
+        self.assertEqual(check.law_schema_hash((successor / "laws.weslaw.yaml").read_text()),
+                         record["schema_hash"])
+
     def test_no_document_calls_the_typepack_unvalidated(self):
         # Phrases that call the typepack unchecked; "unvalidated" elsewhere (e.g. run parameters) is fine.
         stale = re.compile(r"(?i)unvalidated\s+(?:sketch|typepack|shape|laws)|typepack[^.]*\bunvalidated\b|\(unvalidated\)|not\s+been\s+run\s+through\s+Wesley|sha256:not-computed")  # a phrase may wrap

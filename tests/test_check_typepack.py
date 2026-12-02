@@ -131,9 +131,9 @@ class CheckTypepackTest(unittest.TestCase):
         self.assertEqual(check.law_schema_hash((ROOT / "typepacks" / "issue-dag@2" / "laws.weslaw.yaml").read_text()),
                          record["schema_hash"])
 
-    def test_both_accepted_typepacks_are_checked(self):
+    def test_all_accepted_typepacks_are_checked(self):
         names = [pack.name for pack in check.typepacks()]
-        self.assertEqual(names, ["issue-dag@2", "issue-dag@3"])
+        self.assertEqual(names, ["issue-dag@2", "issue-dag@3", "issue-dag@4"])
 
     def test_the_successor_adds_one_optional_field_and_names_its_predecessor(self):
         predecessor = ROOT / "typepacks" / "issue-dag@2"

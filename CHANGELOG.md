@@ -9,6 +9,8 @@ flyingrobots/taskalisk#110 are not recorded here; see the history of this reposi
 
 ### Added
 
+- **Issue-dag/3 deferral** (flyingrobots/taskalisk#35). The successor typepack adds an optional reason without changing the version-two body grammar. The version-three planning profile keeps dependency readiness separate from dispatch and drops the declared active and parked ranking bonuses. The new corpus root leaves the published version-two evidence intact.
+
 - **Which part of a reference was not found** (flyingrobots/taskalisk#126).
   - OB17 (new): the unavailable slot of an issue that resolves to no issue may hold `not_found`,
     one of `owner`, `repository` and `number`, beside its reason. A reader rejects another value,
